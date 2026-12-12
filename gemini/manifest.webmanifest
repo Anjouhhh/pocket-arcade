@@ -1,0 +1,16 @@
+{
+  "name": "Pocket Arcade PA-89",
+  "short_name": "Pocket Arcade",
+  "description": "Playable retro dot-matrix handheld console presented as an interactive 1:1 engineering blueprint.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B213D",
+  "theme_color": "#0B213D",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

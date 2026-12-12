@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sheet="cyanotype" data-xray="false" data-powered="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0B213D">
+  <meta name="description" content="Pocket Arcade PA-89 — Playable retro dot-matrix handheld console presented as an interactive 1:1 engineering blueprint.">
+  <title>POCKET ARCADE PA-89 // DWG-PA89-ASSY-01</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/core/state.js"></script>
+  <script defer src="./js/core/audio.js"></script>
+  <script defer src="./js/core/lcd.js"></script>
+  <script defer src="./js/core/input.js"></script>
+  <script defer src="./js/games/astro-aegis.js"></script>
+  <script defer src="./js/games/mecha-serpent.js"></script>
+  <script defer src="./js/games/vector-breaker.js"></script>
+  <script defer src="./js/games/gear-runner.js"></script>
+  <script defer src="./js/os/pocket-os.js"></script>
+  <script defer src="./js/ui/blueprint-telemetry.js"></script>
+  <script defer src="./js/ui/app.js"></script>
+</head>
+<body>
+  <div class="blueprint-sheet" id="blueprint-sheet">
+    <!-- ISO 5457 Zone Rulers -->
+    <div class="iso-ruler iso-ruler-top" aria-hidden="true">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+    </div>
+    <div class="iso-ruler iso-ruler-left" aria-hidden="true">
+      <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span>
+    </div>
+    <div class="iso-ruler iso-ruler-right" aria-hidden="true">
+      <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span>
+    </div>
+
+    <!-- Top Blueprint Control Strip -->
+    <header class="bp-topbar">
+      <div class="bp-doc-id">
+        <span class="bp-doc-code">DWG-PA89-ASSY-01</span>
+        <span class="bp-doc-name">POCKET ARCADE · ORTHOGRAPHIC HANDHELD SPEC</span>
+      </div>
+      <div class="bp-toolbar" role="toolbar" aria-label="Blueprint &amp; Hardware Switches">
+        <button type="button" class="bp-ctrl" id="ctrl-power" aria-pressed="true">
+          <span class="ctrl-lbl">PWR</span><span class="ctrl-val">ON</span>
+        </button>
+        <button type="button" class="bp-ctrl" id="ctrl-xray" aria-pressed="false">
+          <span class="ctrl-lbl">PCB X-RAY</span><span class="ctrl-val">OFF</span>
+        </button>
+        <button type="button" class="bp-ctrl" id="ctrl-light">
+          <span class="ctrl-lbl">LIGHT</span><span class="ctrl-val">OLIVE</span>
+        </button>
+        <button type="button" class="bp-ctrl" id="ctrl-audio" aria-pressed="true">
+          <span class="ctrl-lbl">APU</span><span class="ctrl-val">ON</span>
+        </button>
+        <button type="button" class="bp-ctrl" id="ctrl-sheet">
+          <span class="ctrl-lbl">SHEET</span><span class="ctrl-val">DIAZO</span>
+        </button>
+        <button type="button" class="bp-ctrl" id="ctrl-manual">
+          <span class="ctrl-lbl">SPEC</span><span class="ctrl-val">?</span>
+        </button>
+        <button type="button" class="bp-ctrl bp-ctrl-mobile" id="ctrl-drawer">
+          <span class="ctrl-lbl">ROM / BOM</span><span class="ctrl-val">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Engineering Workspace -->
+    <main class="bp-workspace">
+      <!-- Left Drafting Panel (Desktop) -->
+      <aside class="bp-panel bp-panel-left" aria-label="ROM Cartridges and Switch Cutaway">
+        <section class="bp-module">
+          <header class="bp-mod-head">
+            <span>SCHEDULE A // ROM MODULES (4×)</span>
+            <span>HOT-SWAP</span>
+          </header>
+          <div class="rom-rack-list" id="desktop-rom-rack"></div>
+        </section>
+
+        <section class="bp-module">
+          <header class="bp-mod-head">
+            <span>SECTION B-B // TACTILE SWITCH</span>
+            <span>SCALE 4:1</span>
+          </header>
+          <div class="cutaway-wrap">
+            <svg class="switch-cutaway-svg" viewBox="0 0 260 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- PCB Substrate -->
+              <rect x="16" y="92" width="228" height="14" class="svg-stroke svg-fill-subtle"/>
+              <line x1="22" y1="99" x2="238" y2="99" class="svg-dashed"/>
+              <!-- Gold Contact Pads -->
+              <rect x="92" y="88" width="28" height="4" class="svg-accent-fill"/>
+              <rect x="140" y="88" width="28" height="4" class="svg-accent-fill"/>
+              <!-- Silicone Conductive Dome + Keycap Plunger -->
+              <g class="cutaway-plunger">
+                <path d="M84,88 L94,54 L166,54 L176,88" class="svg-stroke-bold svg-fill-none"/>
+                <rect x="106" y="20" width="48" height="34" rx="4" class="svg-stroke-bold svg-fill-console"/>
+                <line x1="130" y1="10" x2="130" y2="96" class="svg-centerline"/>
+                <!-- Carbon Pill -->
+                <rect x="112" y="76" width="36" height="6" class="svg-ink-fill"/>
+              </g>
+              <!-- Dimension Callouts -->
+              <line x1="186" y1="82" x2="212" y2="82" class="svg-dim"/>
+              <line x1="186" y1="88" x2="212" y2="88" class="svg-dim"/>
+              <text x="19" y="16" class="svg-label">KEYCAP</text>
+              <text x="19" y="103" class="svg-label">FR-4 PCB (1.6mm)</text>
+              <text x="180" y="42" class="svg-dim-txt">SILICONE</text>
+              <text x="180" y="53" class="svg-dim-txt">DOME</text>
+            </svg>
+            <div class="switch-gap-readout">GAP: 0.85 mm [OPEN]</div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Hero: 1:1 Orthographic Console Assembly -->
+      <section class="bp-center-stage" aria-label="Pocket Arcade PA-89 Interactive Console">
+        <div class="view-caption">
+          <span>VIEW A — FRONT ASSEMBLY</span>
+          <span id="mobile-rom-badge">POCKET-OS // PA-89</span>
+          <span>SCALE 1:1 · UNIT: mm</span>
+        </div>
+
+        <div class="console-assembly" id="console-assembly">
+          <!-- Precision Orthographic Blueprint SVG + X-Ray PCB -->
+          <svg class="console-svg" viewBox="0 0 420 660" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <marker id="arrow-start" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M8,1 L0,4 L8,7 Z" class="svg-dim-fill"/>
+              </marker>
+              <marker id="arrow-end" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,1 L8,4 L0,7 Z" class="svg-dim-fill"/>
+              </marker>
+            </defs>
+
+            <!-- Outer Orthographic Dimension Leaders -->
+            <g class="dim-layer">
+              <!-- Top Width 90.0 -->
+              <line x1="36" y1="16" x2="36" y2="42" class="svg-dim"/>
+              <line x1="384" y1="16" x2="384" y2="42" class="svg-dim"/>
+              <line x1="36" y1="24" x2="384" y2="24" class="svg-dim" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+              <rect x="166" y="15" width="88" height="16" class="svg-sheet-fill"/>
+              <text x="210" y="27" text-anchor="middle" class="svg-dim-txt">90.0 ±0.15</text>
+
+              <!-- Left Height 148.0 -->
+              <line x1="12" y1="42" x2="36" y2="42" class="svg-dim"/>
+              <line x1="12" y1="628" x2="36" y2="628" class="svg-dim"/>
+              <line x1="20" y1="42" x2="20" y2="628" class="svg-dim" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+              <rect x="4" y="308" width="32" height="54" class="svg-sheet-fill"/>
+              <text x="20" y="338" text-anchor="middle" transform="rotate(-90 20 335)" class="svg-dim-txt">148.0 ±0.20</text>
+
+              <!-- Bottom-Right Ergonomic Chamfer R22.0 -->
+              <line x1="346" y1="590" x2="394" y2="636" class="svg-dim"/>
+              <text x="364" y="646" class="svg-dim-txt">R22.0</text>
+
+              <!-- D-Pad Centerlines -->
+              <line x1="106" y1="360" x2="106" y2="516" class="svg-centerline"/>
+              <line x1="28" y1="438" x2="184" y2="438" class="svg-centerline"/>
+              <text x="38" y="366" class="svg-dim-txt">Ø38.0</text>
+
+              <!-- 14 deg B/A Angle Callout -->
+              <line x1="226" y1="452" x2="392" y2="410" class="svg-centerline"/>
+              <line x1="226" y1="452" x2="360" y2="452" class="svg-dim"/>
+              <text x="342" y="466" class="svg-dim-txt">14.0°</text>
+            </g>
+
+            <!-- Chassis Outer Shell (Classic 1989 Asymmetric R22 Chamfer) -->
+            <path d="M 50,42 L 370,42 Q 384,42 384,56 L 384,580 Q 384,628 336,628 L 50,628 Q 36,628 36,614 L 36,56 Q 36,42 50,42 Z"
+                  class="svg-console-shell"/>
+            <!-- Inner Shell Groove & Top Mold Seam -->
+            <path d="M 56,50 L 364,50 Q 376,50 376,62 L 376,576 Q 376,620 332,620 L 56,620 Q 44,620 44,608 L 44,62 Q 44,50 56,50 Z"
+                  class="svg-stroke-thin svg-fill-none"/>
+            <line x1="36" y1="74" x2="384" y2="74" class="svg-stroke-thin"/>
+            <line x1="108" y1="50" x2="108" y2="74" class="svg-stroke-thin"/>
+            <line x1="312" y1="50" x2="312" y2="74" class="svg-stroke-thin"/>
+
+            <!-- Corner Screw Bosses (4x M2.0) -->
+            <g class="svg-screws" opacity="0.55">
+              <circle cx="54" cy="60" r="4" class="svg-stroke-thin svg-fill-none"/>
+              <circle cx="366" cy="60" r="4" class="svg-stroke-thin svg-fill-none"/>
+              <circle cx="54" cy="608" r="4" class="svg-stroke-thin svg-fill-none"/>
+              <circle cx="332" cy="608" r="4" class="svg-stroke-thin svg-fill-none"/>
+            </g>
+
+            <!-- Recessed Screen Bezel -->
+            <path d="M 62,88 L 358,88 Q 366,88 366,96 L 366,324 Q 366,342 346,342 L 62,342 Q 54,342 54,334 L 54,96 Q 54,88 62,88 Z"
+                  class="svg-bezel-frame"/>
+            <line x1="64" y1="100" x2="176" y2="100" class="svg-accent-stroke"/>
+            <text x="182" y="103" class="svg-label">DOT MATRIX STN // 160×144</text>
+            <line x1="318" y1="100" x2="356" y2="100" class="svg-accent-stroke"/>
+
+            <!-- Power LED (635nm) -->
+            <circle cx="72" cy="196" r="5" class="svg-power-led"/>
+            <text x="72" y="212" text-anchor="middle" class="svg-micro-lbl">PWR</text>
+
+            <!-- X-RAY PCB LAYER (Copper traces & QFP-80 PA-CPU-89) -->
+            <g id="pcb-xray-layer" class="pcb-xray-layer">
+              <rect x="54" y="348" width="312" height="258" rx="8" class="svg-pcb-outline"/>
+              <!-- QFP-80 CPU -->
+              <rect x="176" y="458" width="68" height="68" class="svg-pcb-ic"/>
+              <text x="210" y="488" text-anchor="middle" class="svg-pcb-txt">U1:PA-CPU-89</text>
+              <text x="210" y="500" text-anchor="middle" class="svg-pcb-txt">QFP-80 4.19MHz</text>
+              <!-- Quartz Crystal Y1 -->
+              <rect x="184" y="392" width="52" height="18" rx="4" class="svg-pcb-ic"/>
+              <text x="210" y="404" text-anchor="middle" class="svg-pcb-txt">Y1: 4.1943MHz</text>
+              <!-- Bus Lines -->
+              <path d="M210,458 L210,410 M194,458 L194,410 M226,458 L226,410" class="svg-pcb-bus"/>
+              <!-- Active Signal Traces from Buttons to CPU Pins -->
+              <path data-trace="UP" d="M106,396 L106,374 L176,374 L176,466" class="pcb-trace"/>
+              <path data-trace="DOWN" d="M106,480 L106,506 L176,506" class="pcb-trace"/>
+              <path data-trace="LEFT" d="M64,438 L52,438 L52,520 L176,520" class="pcb-trace"/>
+              <path data-trace="RIGHT" d="M148,438 L160,438 L160,478 L176,478" class="pcb-trace"/>
+              <path data-trace="B" d="M266,446 L266,468 L244,468" class="pcb-trace"/>
+              <path data-trace="A" d="M332,428 L332,486 L244,486" class="pcb-trace"/>
+              <path data-trace="SELECT" d="M158,566 L158,540 L188,540 L188,526" class="pcb-trace"/>
+              <path data-trace="START" d="M214,566 L214,526" class="pcb-trace"/>
+            </g>
+
+            <!-- D-Pad Circular Dish -->
+            <circle cx="106" cy="438" r="54" class="svg-stroke-thin svg-fill-none"/>
+            <!-- B / A Inclined Surround -->
+            <g transform="translate(299, 437) rotate(-14)">
+              <rect x="-58" y="-30" width="116" height="60" rx="30" class="svg-stroke-thin svg-fill-none"/>
+            </g>
+
+            <!-- Speaker Grille (6x Ø1.8 28 deg) -->
+            <g transform="translate(310, 560) rotate(-28)" class="svg-speaker">
+              <rect x="0" y="0" width="38" height="4.5" rx="2.2" class="svg-stroke-thin"/>
+              <rect x="0" y="10" width="38" height="4.5" rx="2.2" class="svg-stroke-thin"/>
+              <rect x="0" y="20" width="38" height="4.5" rx="2.2" class="svg-stroke-thin"/>
+              <rect x="0" y="30" width="38" height="4.5" rx="2.2" class="svg-stroke-thin"/>
+              <rect x="0" y="40" width="38" height="4.5" rx="2.2" class="svg-stroke-thin"/>
+            </g>
+
+            <!-- Brand Silkscreen -->
+            <text x="64" y="362" class="svg-brand">POCKET ARCADE PA-89</text>
+          </svg>
+
+          <!-- Embedded 160x144 Dot-Matrix LCD Screen -->
+          <div class="lcd-bezel-slot">
+            <canvas id="lcd-canvas" width="640" height="576" aria-label="Pocket Arcade 160 by 144 Dot-Matrix Display"></canvas>
+            <div class="lcd-glass-glint" aria-hidden="true"></div>
+          </div>
+
+          <!-- Interactive Hardware Controls Overlay -->
+          <div class="controls-overlay">
+            <!-- 8-Way Cross D-Pad -->
+            <div class="dpad-zone" id="dpad-touch-zone" role="group" aria-label="Directional Pad">
+              <div class="dpad-cross">
+                <span class="dpad-arm dpad-up">▲</span>
+                <span class="dpad-arm dpad-down">▼</span>
+                <span class="dpad-arm dpad-left">◀</span>
+                <span class="dpad-arm dpad-right">▶</span>
+                <span class="dpad-pivot"></span>
+              </div>
+            </div>
+
+            <!-- Inclined B / A Action Buttons -->
+            <div class="ab-cluster">
+              <button type="button" class="hw-btn hw-round hw-b" id="btn-b" data-hw-btn="B" aria-label="Button B">
+                <span class="hw-cap"></span>
+                <span class="hw-lbl">B</span>
+              </button>
+              <button type="button" class="hw-btn hw-round hw-a" id="btn-a" data-hw-btn="A" aria-label="Button A">
+                <span class="hw-cap"></span>
+                <span class="hw-lbl">A</span>
+              </button>
+            </div>
+
+            <!-- SELECT / START / MENU Pill Cluster -->
+            <div class="pill-cluster">
+              <button type="button" class="hw-btn hw-pill" id="btn-select" data-hw-btn="SELECT" aria-label="Select">
+                <span class="hw-pill-cap"></span>
+                <span class="hw-pill-lbl">SELECT</span>
+              </button>
+              <button type="button" class="hw-btn hw-pill" id="btn-start" data-hw-btn="START" aria-label="Start / Pause">
+                <span class="hw-pill-cap"></span>
+                <span class="hw-pill-lbl">START</span>
+              </button>
+              <button type="button" class="hw-btn hw-pill hw-menu" id="btn-menu-eject" aria-label="Eject to PocketOS Menu">
+                <span class="hw-pill-cap"></span>
+                <span class="hw-pill-lbl">MENU</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Drafting Panel (Desktop) -->
+      <aside class="bp-panel bp-panel-right" aria-label="Telemetry, GPIO Matrix and Title Block">
+        <section class="bp-module">
+          <header class="bp-mod-head">
+            <span>DETAIL D // APU OSCILLOSCOPE</span>
+            <span>2.0V/DIV</span>
+          </header>
+          <div class="osc-wrap">
+            <canvas id="osc-canvas" width="260" height="84" aria-label="Audio Waveform Oscilloscope"></canvas>
+          </div>
+        </section>
+
+        <section class="bp-module">
+          <header class="bp-mod-head">
+            <span>TABLE 2 // GPIO PORT P1</span>
+            <span class="telemetry-icc">42.8 mA</span>
+          </header>
+          <div class="gpio-grid">
+            <div class="gpio-row" data-gpio-pin="RIGHT"><span>P10 RIGHT</span><span class="gpio-val">1 · +5.0V</span></div>
+            <div class="gpio-row" data-gpio-pin="LEFT"><span>P11 LEFT</span><span class="gpio-val">1 · +5.0V</span></div>
+            <div class="gpio-row" data-gpio-pin="UP"><span>P12 UP</span><span class="gpio-val">1 · +5.0V</span></div>
+            <div class="gpio-row" data-gpio-pin="DOWN"><span>P13 DOWN</span><span class="gpio-val">1 · +5.0V</span></div>
+            <div class="gpio-row" data-gpio-pin="A"><span>P14 BTN-A</span><span class="gpio-val">1 · +5.0V</span></div>
+            <div class="gpio-row" data-gpio-pin="B"><span>P15 BTN-B</span><span class="gpio-val">1 · +5.0V</span></div>
+            <div class="gpio-row" data-gpio-pin="SELECT"><span>P16 SELECT</span><span class="gpio-val">1 · +5.0V</span></div>
+            <div class="gpio-row" data-gpio-pin="START"><span>P17 START</span><span class="gpio-val">1 · +5.0V</span></div>
+          </div>
+          <div class="active-rom-controls" id="desktop-rom-controls"></div>
+        </section>
+
+        <!-- ISO / JIS Engineering Title Block + QC Stamp -->
+        <section class="title-block" aria-label="Engineering Title Block">
+          <div class="tb-row tb-title">
+            <div class="tb-cell tb-grow">
+              <span class="tb-k">PROJECT</span>
+              <strong class="tb-v">POCKET ARCADE PA-89</strong>
+            </div>
+            <div class="tb-stamp" title="QC PASSED 1989.12">
+              <svg viewBox="0 0 40 40" width="38" height="38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="6" y1="15" x2="34" y2="15" stroke="currentColor" stroke-width="1"/>
+                <line x1="6" y1="25" x2="34" y2="25" stroke="currentColor" stroke-width="1"/>
+                <text x="20" y="13" text-anchor="middle" fill="currentColor" font-size="6.5" font-weight="700">1989.12</text>
+                <text x="20" y="22.5" text-anchor="middle" fill="currentColor" font-size="7.5" font-weight="700">QC OK</text>
+                <text x="20" y="32" text-anchor="middle" fill="currentColor" font-size="6" font-weight="700">PASSED</text>
+              </svg>
+            </div>
+          </div>
+          <div class="tb-row">
+            <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">PA89-ASSY-01</span></div>
+            <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">C</span></div>
+            <div class="tb-cell"><span class="tb-k">SCALE</span><span class="tb-v">1:1</span></div>
+          </div>
+          <div class="tb-row">
+            <div class="tb-cell tb-grow"><span class="tb-k">STD</span><span class="tb-v">ISO 2768-mK // 3RD ANGLE</span></div>
+            <div class="tb-cell tb-proj">
+              <svg viewBox="0 0 46 22" width="42" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="4,6 18,2 18,20 4,16" class="svg-stroke-thin svg-fill-none"/>
+                <circle cx="34" cy="11" r="8" class="svg-stroke-thin svg-fill-none"/>
+                <circle cx="34" cy="11" r="4" class="svg-stroke-thin svg-fill-none"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Mobile Fold-Out Blueprint Drawer (< 1024px) -->
+    <div class="blueprint-drawer" id="blueprint-drawer" aria-label="Mobile ROM Modules and Specs">
+      <div class="drawer-head">
+        <span>SCHEDULE A // ROM MODULES &amp; SPEC</span>
+        <button type="button" class="bp-ctrl" id="drawer-close">× CONSOLE</button>
+      </div>
+      <div class="drawer-body">
+        <div class="rom-rack-list" id="mobile-rom-rack"></div>
+        <div class="bp-module">
+          <header class="bp-mod-head">
+            <span>ACTIVE ROM CONTROLS</span>
+            <span class="telemetry-icc">42.8 mA</span>
+          </header>
+          <div class="active-rom-controls" id="mobile-rom-controls"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operator Manual / Keymap Modal -->
+    <div class="manual-modal" id="manual-modal" hidden>
+      <div class="manual-card" role="dialog" aria-modal="true" aria-labelledby="manual-title">
+        <div class="manual-head">
+          <span id="manual-title">OPERATOR SPEC // PA-89 CONTROLS</span>
+          <button type="button" class="bp-ctrl" id="manual-close">× CLOSE</button>
+        </div>
+        <div class="manual-body">
+          <div class="manual-grid">
+            <div><strong>D-PAD</strong><span>WASD / Arrow Keys / Touch Pad</span></div>
+            <div><strong>BUTTON A</strong><span>Z / J / Space (Confirm / Action)</span></div>
+            <div><strong>BUTTON B</strong><span>X / K / Backspace (Special / Back)</span></div>
+            <div><strong>START</strong><span>Enter / P / Esc (Pause Menu)</span></div>
+            <div><strong>SELECT</strong><span>C / Shift (Cycle / Soft Reset w/ Start)</span></div>
+            <div><strong>OFFLINE</strong><span>100% Static · Works via file:// &amp; PWA</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
