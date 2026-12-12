@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3462">
+<meta name="description" content="Pocket Arcade: an interactive engineering drawing of an original late-90s handheld console, with ten playable cartridges.">
+<title>Pocket Arcade · PA-1</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<canvas id="paper" aria-hidden="true"></canvas>
+<canvas id="gl" aria-label="Exploded engineering drawing of the Pocket Arcade handheld"></canvas>
+<svg id="ink" aria-hidden="true"></svg>
+
+<div id="ui" class="is-loading" data-mode="loading">
+  <header class="mark">
+    <span class="mark-icon" id="markIcon"></span>
+    <span class="mark-word" id="markWord" role="img" aria-label="Pocket Arcade"></span>
+  </header>
+
+  <button class="sound" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path class="spk" d="M5 11h4l6-5v16l-6-5H5z"/><path class="w1" d="M18.5 10.5a5 5 0 0 1 0 7"/><path class="w2" d="M21.5 7.5a9.2 9.2 0 0 1 0 13"/><path class="x" d="M18 11l6 6M24 11l-6 6"/></svg>
+  </button>
+
+  <section class="panel" id="panel" aria-label="Cartridge">
+    <div class="panel-row">
+      <p class="count" aria-live="polite"><span id="countNow">01</span><span class="count-sep"> / </span><span id="countAll">10</span></p>
+      <div class="arrows">
+        <button type="button" class="arrow" id="prevBtn" aria-label="Previous cartridge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button type="button" class="arrow" id="nextBtn" aria-label="Next cartridge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <h1 class="title" id="gameTitle">Star Courier</h1>
+      <p class="meta"><span id="gameGenre">Space adventure</span><span class="hi" id="gameHi"></span></p>
+    </div>
+    <button type="button" class="play" id="playBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg><span>Play</span></button>
+  </section>
+
+  <p class="hint" id="hint">Point at a part to trace it. Click to take it out of the drawing.</p>
+
+  <aside class="detail" id="detail" aria-live="polite" hidden>
+    <p class="detail-item" id="detailItem"></p>
+    <h2 class="detail-title" id="detailTitle"></h2>
+    <p class="detail-text" id="detailText"></p>
+    <dl class="detail-specs" id="detailSpecs"></dl>
+    <div class="detail-nav">
+      <button type="button" class="ghost" id="detailBack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Back to drawing</span></button>
+      <div class="arrows">
+        <button type="button" class="arrow" id="detailPrev" aria-label="Previous part"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button type="button" class="arrow" id="detailNext" aria-label="Next part"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <nav class="toolbar" id="toolbar" aria-label="Console" hidden>
+    <div class="tb-group">
+      <button type="button" class="tb" id="tbBack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Back to console</span></button>
+      <button type="button" class="tb" id="tbLibrary" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="7" rx=".6"/><rect x="11.5" y="3.5" width="5.5" height="7" rx=".6"/><rect x="3" y="12.5" width="5.5" height="4"/><rect x="11.5" y="12.5" width="5.5" height="4"/></svg><span>Game library</span></button>
+    </div>
+    <div class="tb-now"><canvas id="tbIcon" width="10" height="10" aria-hidden="true"></canvas><span id="tbTitle">Star Courier</span></div>
+    <div class="tb-group right">
+      <button type="button" class="tb" id="tbPause" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pz" d="M7 4.5v11M13 4.5v11"/><path class="pl" d="M6.5 4.5v11l9-5.5z"/></svg><span>Pause</span></button>
+      <button type="button" class="tb" id="tbEnlarge" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4"/></svg><span>Enlarge display</span></button>
+      <button type="button" class="tb" id="tbSound" aria-pressed="true"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="spk" d="M5 11h4l6-5v16l-6-5H5z"/><path class="w1" d="M18.5 10.5a5 5 0 0 1 0 7"/><path class="w2" d="M21.5 7.5a9.2 9.2 0 0 1 0 13"/><path class="x" d="M18 11l6 6M24 11l-6 6"/></svg><span>Sound</span></button>
+      <button type="button" class="tb" id="tbControls" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="15" height="9" rx="1.5"/><path d="M6 8.5v3M4.5 10h3M13 9h.01M15 11h.01"/></svg><span>Controls</span></button>
+      <button type="button" class="tb" id="tbFull"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8V3.5H8M12 3.5h4.5V8M16.5 12v4.5H12M8 16.5H3.5V12"/></svg><span>Fullscreen</span></button>
+    </div>
+  </nav>
+
+  <div class="keys" id="keys" hidden>
+    <span class="kg"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Move</span>
+    <span class="kg"><kbd>Z</kbd> A</span>
+    <span class="kg"><kbd>X</kbd> B</span>
+    <span class="kg"><kbd>Enter</kbd> Start</span>
+    <span class="kg"><kbd>Shift</kbd> Select</span>
+    <span class="kg"><kbd>Esc</kbd> Pause</span>
+  </div>
+  <p class="touch-hint" id="touchHint" hidden>Press the keys on the console.</p>
+
+  <section class="library" id="library" aria-label="Game library" hidden>
+    <header class="lib-head">
+      <h2>Game library</h2>
+      <p>Ten cartridges. Point at one to preview it on the console.</p>
+    </header>
+    <ol class="lib-grid" id="libGrid"></ol>
+  </section>
+
+  <section class="sheet" id="controlsSheet" aria-label="Controls" hidden>
+    <h2>Controls</h2>
+    <table>
+      <thead><tr><th scope="col">Console</th><th scope="col">Keyboard</th><th scope="col">Gamepad</th></tr></thead>
+      <tbody>
+        <tr><td>Cross key</td><td>Arrows or W A S D</td><td>D-pad, left stick</td></tr>
+        <tr><td>A</td><td>Z, J or Space</td><td>South, North</td></tr>
+        <tr><td>B</td><td>X or K</td><td>East, West</td></tr>
+        <tr><td>Start</td><td>Enter</td><td>Start</td></tr>
+        <tr><td>Select</td><td>Shift or Tab</td><td>Back</td></tr>
+        <tr><td>Pause</td><td>Esc or P</td><td></td></tr>
+      </tbody>
+    </table>
+    <p id="gameControls"></p>
+    <p class="sheet-touch">On a touch screen, press the keys drawn on the console. Several fingers work at once.</p>
+    <button type="button" class="ghost" id="sheetClose"><span>Close</span></button>
+  </section>
+
+  <div class="loader" id="loader" aria-live="polite"><span>Plotting sheet PA-1</span></div>
+  <noscript><p class="noscript">Pocket Arcade needs JavaScript and WebGL.</p></noscript>
+</div>
+<script src="dist/app.js"></script>
+</body>
+</html>
