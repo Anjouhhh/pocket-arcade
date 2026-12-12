@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Arcade PA-1</title>
+  <meta name="claude:search" content="An interactive engineering blueprint of an invented handheld game console, the PA-1, drawn in white line on blue drafting paper. You watch the outline drawing plot itself, scroll to explode the console into its layers, press buttons to light traces on its circuit board, then switch on the prototype and play three original games: a circuit-tile puzzle, a runner and a lander. It resembles a retro pocket console and a technical drawing set.">
+
+  <meta name="description" content="The full drawing set for a pocket game console, with a working prototype and three original games you can play in the browser.">
+  <meta name="theme-color" content="#143b66">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23143b66'/%3E%3Crect x='9' y='4' width='14' height='24' rx='2.5' fill='none' stroke='%23e6f0f7' stroke-width='1.6'/%3E%3Crect x='11.5' y='7' width='9' height='8' fill='none' stroke='%23e6f0f7' stroke-width='1.2'/%3E%3Ccircle cx='19.5' cy='20' r='1.6' fill='%23ff6a45'/%3E%3Cpath d='M12 20h3.4M13.7 18.3v3.4' stroke='%23e6f0f7' stroke-width='1.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#sheet-4">Skip to the playable prototype</a>
+
+  <div class="frame" aria-hidden="true">
+    <div class="zones zones-top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="zones zones-left"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  </div>
+
+  <nav class="titleblock" aria-label="Sheets">
+    <div class="tb-row tb-id">
+      <span class="tb-name">Pocket Arcade</span>
+      <span class="tb-dwg">PA-1-000</span>
+    </div>
+    <ol class="tb-sheets">
+      <li><a href="#sheet-1" data-sheet="1"><b>1</b><span>Outline</span></a></li>
+      <li><a href="#sheet-2" data-sheet="2"><b>2</b><span>Exploded</span></a></li>
+      <li><a href="#sheet-3" data-sheet="3"><b>3</b><span>Board</span></a></li>
+      <li><a href="#sheet-4" data-sheet="4"><b>4</b><span>Play</span></a></li>
+    </ol>
+    <div class="tb-row tb-meta">
+      <span>Scale 1:1</span><span>Units mm</span><span>Rev C</span>
+    </div>
+  </nav>
+
+  <main>
+    <!-- SHEET 1 -->
+    <section id="sheet-1" class="sheet sheet-ga" data-sheet="1" aria-labelledby="ga-title">
+      <div class="ga-text">
+        <h1 id="ga-title" class="plotted-title">
+          <span class="visually-hidden">Pocket Arcade</span>
+          <span id="title-art" aria-hidden="true"></span>
+        </h1>
+        <p class="ga-sub">PA-1 is a pocket game console, drawn down to the last millimetre and built far enough to play.</p>
+        <p class="ga-intro">This page is its complete drawing set: the outside, every layer inside, the main board, and a working prototype with three games on cartridge. Scroll down to take it apart, or go straight to the games.</p>
+        <div class="ga-actions">
+          <a class="btn btn-primary" href="#sheet-4">Play the prototype</a>
+          <a class="btn" href="#sheet-2">Take it apart</a>
+        </div>
+
+        <div class="notes" id="ga-notes">
+          <h3 class="notes-title">General notes</h3>
+          <ol>
+            <li>Dimensions in millimetres. Tolerance ±0.1 unless stated.</li>
+            <li>Display 160 × 144 pixels in 4 tones, redrawn 60 times a second.</li>
+            <li>Sound from two pulse channels and one noise channel through a 15 mm speaker.</li>
+            <li>Eight controls, read together as one 8-bit register on every frame.</li>
+            <li>Mass with battery and cartridge fitted: 168 g.</li>
+          </ol>
+          <div class="ga-detail" id="ga-detail" aria-live="polite">
+            <p class="ga-detail-hint">Point at a numbered balloon on the drawing to see what that part is.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="ga-drawing" id="hero-drawing"></figure>
+    </section>
+
+    <!-- SHEET 2 -->
+    <section id="sheet-2" class="sheet sheet-xp" data-sheet="2" aria-labelledby="xp-title">
+      <div class="xp-sticky">
+        <header class="sheet-head">
+          <div class="sh-no" aria-hidden="true"><span>Sheet</span><b>2</b><span>of 4</span></div>
+          <div>
+            <h2 id="xp-title">Exploded assembly</h2>
+            <p class="sh-lede">Eleven parts, nine layers, four screws. Scroll to separate them, drag to turn the stack, and pick a part to read about it.</p>
+          </div>
+        </header>
+        <div class="xp-body">
+          <div class="xp-stage" id="xp-stage" aria-label="Exploded view of the console. Drag to rotate.">
+            <div class="xp-world" id="xp-world"></div>
+            <div class="xp-readout" aria-hidden="true">
+              <span>Separation <b id="xp-sep">0</b> mm</span>
+              <button class="link-btn" id="xp-reset" type="button">Reset view</button>
+            </div>
+          </div>
+          <div class="xp-side">
+            <table class="bom" id="bom">
+              <caption class="visually-hidden">Bill of materials</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Qty</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="xp-detail" id="xp-detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET 3 -->
+    <section id="sheet-3" class="sheet sheet-board" data-sheet="3" aria-labelledby="board-h">
+      <header class="sheet-head">
+        <div class="sh-no" aria-hidden="true"><span>Sheet</span><b>3</b><span>of 4</span></div>
+        <div>
+          <h2 id="board-h">Main board</h2>
+          <p class="sh-lede">Everything the console does passes through this board. Press a button on your keyboard, or on the prototype below, and its signal lights up on the way to the microcontroller.</p>
+        </div>
+      </header>
+      <div class="board-body">
+        <figure class="board-fig" id="board-fig"></figure>
+        <div class="board-side">
+          <div class="part-card" id="part-card" aria-live="polite">
+            <p class="part-ref">U1</p>
+            <h3 class="part-name">Microcontroller</h3>
+            <p class="part-desc">Runs the game code and draws every frame. 32-bit core at 133 MHz with 264 KB of RAM on chip.</p>
+          </div>
+          <div class="input-reg" aria-label="Input register">
+            <h3 class="small-h">Input register</h3>
+            <div class="reg-bits" id="reg-bits-board"></div>
+            <p class="reg-hint">Arrows or WASD for the direction pad, Z for A, X for B, Enter for Start, Shift for Select.</p>
+          </div>
+          <dl class="legend">
+            <div><dt><svg viewBox="0 0 30 6" aria-hidden="true"><path d="M1 3H29" class="lg-top"/></svg></dt><dd>Copper on the front layer</dd></div>
+            <div><dt><svg viewBox="0 0 30 6" aria-hidden="true"><path d="M1 3H29" class="lg-bottom"/></svg></dt><dd>Copper on the back layer</dd></div>
+            <div><dt><svg viewBox="0 0 30 6" aria-hidden="true"><circle cx="15" cy="3" r="2.2" class="lg-via"/></svg></dt><dd>Via, where a trace changes layer</dd></div>
+          </dl>
+          <table class="specs">
+            <caption>Specifications</caption>
+            <tbody>
+              <tr><th scope="row">Processor</th><td>32-bit, 133 MHz</td></tr>
+              <tr><th scope="row">Memory</th><td>264 KB on chip, 8 MB frame RAM</td></tr>
+              <tr><th scope="row">Display</th><td>160 × 144 px, 4 tones, 60 Hz</td></tr>
+              <tr><th scope="row">Audio</th><td>2 pulse + 1 noise, 0.5 W</td></tr>
+              <tr><th scope="row">Battery</th><td>1100 mAh, about 10 hours</td></tr>
+              <tr><th scope="row">Size</th><td>92 × 152 × 24 mm, 168 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET 4 -->
+    <section id="sheet-4" class="sheet sheet-play" data-sheet="4" aria-labelledby="play-h">
+      <header class="sheet-head">
+        <div class="sh-no" aria-hidden="true"><span>Sheet</span><b>4</b><span>of 4</span></div>
+        <div>
+          <h2 id="play-h">Prototype</h2>
+          <p class="sh-lede">The first working unit, cast in resin. Slide the power switch on the top edge or press any button to switch it on, then choose a cartridge.</p>
+        </div>
+      </header>
+      <div class="play-body">
+        <div class="rack" id="rack" aria-label="Cartridges">
+          <h3 class="small-h">Cartridges</h3>
+          <ul class="rack-list" id="rack-list"></ul>
+        </div>
+
+        <div class="console-col">
+          <div class="console-wrap" id="console-wrap">
+            <div class="console" id="console">
+              <canvas id="screen" class="screen" aria-label="Game screen" role="img"></canvas>
+              <div class="screen-glass" aria-hidden="true"></div>
+              <button class="power-hit" id="power-hit" type="button" aria-label="Power switch" aria-pressed="false"></button>
+            </div>
+            <button class="focus-exit" id="focus-exit" type="button">Close full screen</button>
+          </div>
+          <div class="console-tools">
+            <button class="btn btn-small" id="btn-focus" type="button">Play full screen</button>
+            <button class="btn btn-small" id="btn-mute" type="button" aria-pressed="false">Mute sound</button>
+            <label class="vol"><span>Volume</span><input type="range" id="vol" min="0" max="100" value="60"></label>
+          </div>
+        </div>
+
+        <aside class="bench" aria-label="Test bench readings">
+          <h3 class="small-h">Test bench</h3>
+          <div class="bench-cell">
+            <p class="bench-label">Input register</p>
+            <div class="reg-bits" id="reg-bits-play"></div>
+          </div>
+          <div class="bench-cell">
+            <p class="bench-label">Frame time</p>
+            <p class="bench-value"><b id="b-ms">0.0</b> ms <span class="bench-dim">of 16.7 budget</span></p>
+            <canvas id="b-frames" class="bench-graph" width="240" height="40" aria-hidden="true"></canvas>
+          </div>
+          <div class="bench-cell">
+            <p class="bench-label">Speaker output</p>
+            <canvas id="b-scope" class="bench-graph" width="240" height="56" aria-hidden="true"></canvas>
+          </div>
+          <div class="bench-cell">
+            <p class="bench-label">Status</p>
+            <p class="bench-value" id="b-status">Off</p>
+          </div>
+          <div class="keys">
+            <p class="bench-label">Keyboard</p>
+            <dl>
+              <div><dt>Arrows / WASD</dt><dd>Direction pad</dd></div>
+              <div><dt>Z / J / Space</dt><dd>A</dd></div>
+              <div><dt>X / K</dt><dd>B</dd></div>
+              <div><dt>Enter</dt><dd>Start</dd></div>
+              <div><dt>Shift</dt><dd>Select</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="revisions" aria-labelledby="rev-h">
+    <h2 id="rev-h" class="small-h">Revisions</h2>
+    <table class="rev-table">
+      <thead><tr><th scope="col">Rev</th><th scope="col">Change</th><th scope="col">Date</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>First layout. Four buttons, no cartridge slot, speaker on the back.</td><td>2026-03-02</td></tr>
+        <tr><td>B</td><td>Speaker moved to the front grille. Volume wheel added on the right edge.</td><td>2026-06-18</td></tr>
+        <tr><td>C</td><td>Cartridge bay reworked for one-handed swaps. Three launch titles.</td><td>2026-11-30</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Everything on this page, drawings, games and sound included, is original and runs in your browser with no network connection.</p>
+  </footer>
+
+  <script src="js/geometry.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/games/circuit.js"></script>
+  <script src="js/games/spark.js"></script>
+  <script src="js/games/descent.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

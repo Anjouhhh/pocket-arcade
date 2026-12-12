@@ -99,6 +99,8 @@ You decide the visual style, layout, interactions and scope. Before finishing, r
 | claude（2026-12-11） | Claude Code（版本待补） | L | 2026-12-11 | 待补 | | | | | | | | | | | | | | 第一轮，未按本方案的会话规则跑 |
 | codex（2026-12-11） | Codex CLI（版本待补） | L | 2026-12-11 | 待补 | | | | | | | | | | | | | | 第一轮，未按本方案的会话规则跑 |
 | gemini（2026-12-12） | Gemini（版本待补） | M（中文简化版） | 2026-12-12 | 待补 | | | | | | | | | | | | | | prompt 与 M 档不完全一致，见 gemini/RUN.md |
+| claude-M-1 | Claude Code / Opus 5.5 / Extra | M | 2026-12-12 | 约 70 分钟（按文件时间） | | | | | | | | | | | | | | 发 prompt 前有两句工作目录对话，见 runs/claude-M-1/RUN.md |
+| codex-M-1 | Codex（版本待补） | M | 2026-12-12 | 约 40 分钟（按文件时间） | | | | | | | | | | | | | | 见 runs/codex-M-1/RUN.md |
 
 ## 6. 怎么读结果
 

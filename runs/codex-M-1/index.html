@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>Pocket Arcade — PA-01</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./drawings.js"></script>
+  <script defer src="./pixels.js"></script>
+  <script defer src="./games.js"></script>
+  <script defer src="./arcade.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+      </symbol>
+      <symbol id="quiet" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m-6 0 6-6"/>
+      </symbol>
+      <symbol id="keys" viewBox="0 0 24 24">
+        <rect x="1.5" y="5" width="21" height="14" rx="2"/>
+        <path d="M5.5 9h.1M9.8 9h.1M14.1 9h.1M18.4 9h.1M5.5 12h.1M9.8 12h.1M14.1 12h.1M18.4 12h.1M8 15.5h8"/>
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+      </symbol>
+      <symbol id="pad" viewBox="0 0 24 24">
+        <path d="M7 5h10q4 0 5 10t-7 1H9q-8 9-7-1T7 5ZM6 10.5h4m-2-2v4m7.5-1h.1m2.2-2h.1"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="cart" viewBox="0 0 26 28">
+        <path d="M2 2h18l4 4v20H2z" fill="currentColor" stroke-width="2"/>
+        <path d="M6 6h13v10H6z" fill="var(--paper)" stroke="none"/>
+        <path d="M7.5 21v2m3.5-2v2m3.5-2v2m3.5-2v2" stroke="var(--paper)" stroke-width="1.5"/>
+        <path d="M9 9h7m-7 3h4" stroke-width="1.5"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <h1><img src="./mark.svg" alt="" width="40" height="36">Pocket Arcade</h1>
+    <nav aria-label="Workbench">
+      <button id="audio" class="tool" aria-label="Sound on" aria-pressed="true">
+        <svg class="icon" aria-hidden="true"><use href="#sound"/></svg><span>Sound on</span>
+      </button>
+      <button id="help" class="tool" aria-label="Controls">
+        <svg class="icon" aria-hidden="true"><use href="#keys"/></svg><span>Controls</span>
+      </button>
+      <button id="inspect" class="tool primary" aria-pressed="false" aria-label="Exploded view">
+        <svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span>Exploded view</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="drafting" aria-hidden="true">
+      <div class="corner tl"><i></i><span class="figure">FIG. 01</span><b></b><span id="elevation">FRONT VIEW</span></div>
+      <div class="corner tr">PA-01 <span>/</span> REV. A<i></i></div>
+      <div class="corner bl"><i></i>
+        <svg viewBox="0 0 148 33" class="scale">
+          <path d="M1 8h100v6H1zM1 8V4m25 4V4m25 4V4m25 4V4m25 4V4" fill="none" stroke="currentColor"/>
+          <path d="M1 8h25v6H1zM51 8h25v6H51z" fill="currentColor"/>
+          <text x="0" y="29">0</text><text x="43" y="29">10</text><text x="93" y="29">20 mm</text>
+        </svg>
+      </div>
+      <div class="corner br"><div class="barcode"></div><i></i></div>
+    </div>
+    <section id="front" aria-label="Playable handheld">
+      <div class="bench">
+        <div class="unit">
+          <div class="hardware">
+            <button id="power" title="Power switch" aria-label="Power" aria-pressed="true"></button>
+            <div class="case">
+              <div class="rim"></div>
+              <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i>
+              <div class="bezel">
+                <div class="trim"><i class="led"></i><span>POWER</span><span>DOT MATRIX</span></div>
+                <div class="glass">
+                  <canvas id="lcd" width="160" height="112" role="img" tabindex="-1" aria-label="Rally Run title screen"></canvas>
+                  <div id="screen-touch">
+                    <button aria-label="Previous title" data-action="left"></button>
+                    <button aria-label="Play Rally Run" data-action="start"></button>
+                    <button aria-label="Next title" data-action="right"></button>
+                  </div>
+                </div>
+                <div class="stamp">
+                  <div><strong>POCKET</strong> ARCADE</div>
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <div id="direction" aria-label="Direction pad" role="group">
+                <div class="rocker"><div class="cross"></div></div>
+                <button data-action="left" aria-label="Left"></button>
+                <button data-action="up" aria-label="Up"></button>
+                <button data-action="right" aria-label="Right"></button>
+                <button data-action="down" aria-label="Down"></button>
+              </div>
+              <div class="ab">
+                <button data-action="b" aria-label="B"><span>B</span></button>
+                <button data-action="a" aria-label="A"><span>A</span></button>
+              </div>
+              <div class="system">
+                <button data-action="select" aria-label="Select"><span>SELECT</span></button>
+                <button data-action="start" aria-label="Start"><span>START</span></button>
+              </div>
+              <div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="grain"></div>
+            </div>
+          </div>
+        </div>
+        <svg class="leaders" aria-hidden="true"></svg>
+        <aside class="callouts" aria-label="Inspect a part"></aside>
+      </div>
+      <div class="picker" aria-label="Game cartridges" role="group">
+        <button class="step prev" aria-label="Previous game"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="cartridge" aria-label="Choose a game">
+          <svg class="icon" aria-hidden="true"><use href="#cart"/></svg>
+          <span><small id="game-number">GAME 01 / 03</small><strong id="game-name">Rally Run</strong></span>
+        </button>
+        <button class="step next" aria-label="Next game"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="exploded" aria-label="Exploded view of the PA-01" hidden></section>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <button class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <div id="sheet"></div>
+  </dialog>
+  <div id="announce" class="sr" aria-live="polite"></div>
+  <noscript>Enable JavaScript to play Pocket Arcade.</noscript>
+</body>
+</html>
