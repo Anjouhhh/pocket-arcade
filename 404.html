@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Arcade · not found</title>
+<script>
+// The first builds used to live at /claude/, /codex/ and /gemini/. Send old links to their new folders.
+(function () {
+  var base = '/pocket-arcade/';
+  var moved = { claude: 'runs/claude-L-1', codex: 'runs/codex-L-1', gemini: 'runs/gemini-Mzh-1' };
+  var path = location.pathname;
+  if (path.indexOf(base) !== 0) return;
+  var rest = path.slice(base.length);
+  var first = rest.split('/')[0];
+  if (Object.prototype.hasOwnProperty.call(moved, first)) {
+    location.replace(base + moved[first] + rest.slice(first.length) + location.search + location.hash);
+  }
+})();
+</script>
+<style>body{font-family:system-ui;max-width:560px;margin:60px auto;padding:0 20px}</style>
+<h1>Page not found</h1><p><a href="/pocket-arcade/">Back to Pocket Arcade</a></p>

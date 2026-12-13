@@ -1,6 +1,6 @@
 ## Prompt — Pocket Arcade
 
-> 2026-12-11 给 Claude 和 Codex 的同一份原始 prompt，对应本仓库的 `claude/` 与 `codex/` 两个版本。原文照录，未改动。
+> 2026-12-11 给 Claude 和 Codex 的同一份原始 prompt，对应本仓库的 `runs/claude-L-1/` 与 `runs/codex-L-1/` 两个版本。原文照录，未改动。
 
 Build an extraordinary interactive website called "Pocket Arcade".
 
